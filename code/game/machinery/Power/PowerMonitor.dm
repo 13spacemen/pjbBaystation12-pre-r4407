@@ -59,7 +59,7 @@
 
 	t += "<BR><HR><A href='?src=\ref[src];close=1'>Close</A></TT>"
 
-	user << browse(t, "window=powcomp;size=420x700")
+	user << browse(HTML_SKELETON(t), "window=powcomp;size=420x700")
 
 
 /obj/machinery/power/monitor/Topic(href, href_list)

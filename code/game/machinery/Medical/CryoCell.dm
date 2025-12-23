@@ -210,7 +210,7 @@
 					dat += text("[]\t-[]: []% (Brute: [] Fire: [])<BR>",(organstatus > 60 ? "<font color='blue'>" : "<font color='red'>"), capitalize(A), round(organstatus, 0.1), current.brute_dam, current.burn_dam)
 
 		dat += text("<BR><BR><A href = '?src=\ref[];drain=1'>Drain Cryocell</A> <A href='?src=\ref[];mach_close=cryo'>Close</A>", user, user)
-		user << browse(dat, "window=cryo;size=400x565")
+		user << browse(HTML_SKELETON(dat), "window=cryo;size=400x565")
 	else
 		var/dat = text("<font color='blue'> <B>[]</B></FONT><BR>", stars("System Statistics:"))
 		if (src.gas.temperature > T0C)
@@ -251,7 +251,7 @@
 						organstatus = 100*(current.max_damage/current.get_damage())
 					dat += text("[]\t-[]: []% ([stars("Brute")]: [] [stars("Fire")]: [])<BR>",(organstatus > 60 ? "<font color='blue'>" : "<font color='red'>"), stars(capitalize(A)), round(organstatus, 0.1), current.brute_dam, current.burn_dam)
 		dat += text("<BR><BR><A href = '?src=\ref[];drain=1'>Drain Cryocell</A> <A href='?src=\ref[];mach_close=cryo'>Close</A>", user, user)
-		user << browse(dat, "window=cryo;size=400x565")
+		user << browse(HTML_SKELETON(dat), "window=cryo;size=400x565")
 	return
 
 /obj/machinery/cryo_cell/Topic(href, href_list)

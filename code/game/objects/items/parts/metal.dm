@@ -41,7 +41,7 @@
 	return
 
 /obj/item/weapon/sheet/metal/attack_self(mob/user as mob)
-	var/t1 = text("<HTML><HEAD></HEAD><TT>Amount Left: [] <BR>", src.amount)
+	var/t1 = text("<TT>Amount Left: [] <BR>", src.amount)
 	var/counter = 1
 	var/list/L = list(  )
 	L["rods"] = "metal rods (makes 2)"
@@ -67,8 +67,8 @@
 		if (counter > 2)
 			counter = 1
 			t1 += "<BR>"
-	t1 += "</TT></HTML>"
-	user << browse(t1, "window=met_sheet")
+	t1 += "</TT>"
+	user << browse(HTML_SKELETON(t1), "window=met_sheet")
 	return
 
 /obj/item/weapon/sheet/metal/Topic(href, href_list)

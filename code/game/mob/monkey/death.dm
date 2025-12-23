@@ -7,7 +7,7 @@
 	src.stat = DEAD
 	src.canmove = 0
 	if (src.blind)
-		src.blind.layer = 0
+		blind.invisibility = 101
 	src.lying = 1
 
 	var/h = src.hand

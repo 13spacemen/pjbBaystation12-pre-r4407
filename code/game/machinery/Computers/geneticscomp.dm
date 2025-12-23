@@ -230,7 +230,7 @@
 			dat += text("<BR><BR><A href='?src=\ref[];mach_close=scannernew'>Close</A>", user)
 		else
 			dat = "<font color='red'> Error: No DNA Modifier connected. </FONT>"
-	user << browse(dat, "window=scannernew;size=550x625")
+	user << browse(HTML_SKELETON(dat), "window=scannernew;size=550x625")
 	return
 
 /obj/machinery/scan_consolenew/Topic(href, href_list)
@@ -300,7 +300,7 @@
 			block = getblock(getblock(src.connected.occupant.primarynew.uni_identity,src.uniblock,3),src.subblock,1)
 			src.delete = 1
 			src.temphtml = text("Working ... Please wait ([] Seconds)", src.radduration)
-			usr << browse(temphtml, "window=scannernew;size=550x650")
+			usr << browse(HTML_SKELETON(temphtml), "window=scannernew;size=550x650")
 			sleep(10*src.radduration)
 			if (!src.connected.occupant)
 				temphtml = null
@@ -371,7 +371,7 @@
 			block = getblock(getblock(src.connected.occupant.primarynew.struc_enzyme,src.strucblock,3),src.subblock,1)
 			src.delete = 1
 			src.temphtml = text("Working ... Please wait ([] Seconds)", src.radduration)
-			usr << browse(temphtml, "window=scannernew;size=550x650")
+			usr << browse(HTML_SKELETON(temphtml), "window=scannernew;size=550x650")
 			sleep(10*src.radduration)
 			if (!src.connected.occupant)
 				temphtml = null

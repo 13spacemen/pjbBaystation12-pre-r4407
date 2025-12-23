@@ -38,7 +38,7 @@
 	src.sight |= SEE_SELF
 
 	if (!src.client.changes)
-		src << browse(text("[]", changes), "window=changes")
+		src << browse(HTML_SKELETON_TITLE("Changelog", changes), "window=changes")
 		src.client.changes = 1
 	..()
 	return

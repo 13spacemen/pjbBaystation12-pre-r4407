@@ -113,7 +113,7 @@
 	if (href_list["restart"])
 		if ((src.rank in list( "Administrator", "Primary Administrator", "Super Administrator", "Host" )))
 			var/dat = text("<B>Restart game?</B><HR>\n<BR>\n<A href='?src=\ref[];restart2=1'>Yes</A>\n", src)
-			usr << browse(dat, "window=restart")
+			usr << browse(HTML_SKELETON(dat), "window=restart")
 
 	if (href_list["restart2"])
 		if ((src.rank in list( "Administrator", "Super Moderator", "Primary Administrator", "Super Administrator", "Host" )))
@@ -203,7 +203,7 @@
 			var/dat = "<B>Registered DNA sequences:</B><HR>"
 			for(var/M in reg_dna)
 				dat += text("\t [] = []<BR>", M, reg_dna[text("[]", M)])
-			usr << browse(dat, "window=dna")
+			usr << browse(HTML_SKELETON(dat), "window=dna")
 
 	if (href_list["g_send"])
 		var/t = input("Global message to send:", "Admin Announce", null, null)  as message
@@ -215,7 +215,7 @@
 		var/dat = "<B>Who are you sending a message to?</B><HR>"
 		for(var/mob/M in world)
 			dat += "<A href='?src=\ref[usr];priv_msg=\ref[M]'>N:[M.name] R:[M.rname] (K:[(M.client ? M.client : "No client")])</A><BR>"
-		usr << browse(dat, "window=p_send")
+		usr << browse(HTML_SKELETON(dat), "window=p_send")
 
 
 	if(href_list["jobban2"])
@@ -234,7 +234,7 @@
 			body = "<br>[jobs]<br><br>"
 			dat = "<tt>[header][body]</tt>"
 			world << "[M.key] acessed jobban 2"
-			usr << browse(dat, "window=jobban2;size=700x375")
+			usr << browse(HTML_SKELETON(dat), "window=jobban2;size=700x375")
 		else
 			alert("No go away")
 			del(src)
@@ -265,7 +265,7 @@
 			var/dat = "<B>Boot Player:</B><HR>"
 			for(var/mob/M in world)
 				dat += text("<A href='?src=\ref[];boot2=\ref[]'>N:[] R:[] (K:[]) (IP:[])</A><BR>", src, M, M.name, M.rname, (M.client ? M.client : "No client"), M.lastKnownIP)
-			usr << browse(dat, "window=boot")
+			usr << browse(HTML_SKELETON(dat), "window=boot")
 
 	if (href_list["boot2"])
 		if ((src.rank in list( "Moderator", "Super Moderator", "Administrator", "Primary Administrator", "Super Administrator", "Host" )))
@@ -310,7 +310,7 @@
 						lolip = column_data["ips"]
 						time = column_data["time"]
 						dat += text("<A href='?src=\ref[];unban2=[]'>K: <B>[]</B> (IP: []) (Time: []) (By: []) (Reason: [])</A><BR>", src,lolkey,lolkey,lolip,time,bywho,reas)
-			usr << browse(dat, "window=ban;size=800x600")
+			usr << browse(HTML_SKELETON(dat), "window=ban;size=800x600")
 
 	if (href_list["ununban"])	//NOTE THIS SAYS UNUNBAN. As in un unban them. unbanananananana!
 		messageadmins("Ununban is broke")
@@ -354,7 +354,7 @@
 			var/dat = "<B>Mute/Unmute Player:</B><HR>"
 			for(var/mob/M in world)
 				dat += text("<A href='?src=\ref[];mute2=\ref[]'>N:[] R:[] (K:[]) (IP: []) \[[]\]</A><BR>", src, M, M.name, M.rname, (M.client ? M.client : "No client"), M.lastKnownIP, (M.muted ? "Muted" : "Voiced"))
-			usr << browse(dat, "window=mute")
+			usr << browse(HTML_SKELETON(dat), "window=mute")
 
 	if (href_list["mute2"])
 		if ((src.rank in list( "Moderator", "Super Moderator", "Administrator", "Primary Administrator", "Super Administrator", "Host"  )))
@@ -372,7 +372,7 @@
 			if (ticker)
 				return alert(usr, "The game has already started.", null, null, null, null)
 			var/dat = text("<B>What mode do you wish to play?</B><HR>\n<A href='?src=\ref[];c_mode2=secret'>Secret</A><br>\n<A href='?src=\ref[];c_mode2=centcom'>Centcom</A><br>\n<A href='?src=\ref[];c_mode2=wizard'>Wizard</A><br>\n<A href='?src=\ref[];c_mode2=restructuring'>Corporate Restructuring</A><br>\n<A href='?src=\ref[];c_mode2=random'>Random</A><br>\n<A href='?src=\ref[];c_mode2=traitor'>Traitor</A><br>\n<A href='?src=\ref[];c_mode2=meteor'>Meteor</A><br>\n<A href='?src=\ref[];c_mode2=extended'>Extended</A><br>\n<A href='?src=\ref[];c_mode2=monkey'>Monkey</A><br>\n<A href='?src=\ref[];c_mode2=nuclear'>Nuclear Emergency</A><br>\n<A href='?src=\ref[];c_mode2=blob'>Blob</A><br>\n<A href='?src=\ref[];c_mode2=sandbox'>Sandbox</A><br>\n<A href='?src=\ref[];c_mode2=revolution'>Revolution</A><br>\n<A href='?src=\ref[];c_mode2=malfunction'>AI Malfunction</A><br>\n<A href='?src=\ref[];c_mode2=zombie'>Zombie</A><br><br>\n\nNow: []\n", src, src, src, src, src, src, src, src, src, src, src, src, src, src, src, master_mode)
-			usr << browse(dat, "window=c_mode")
+			usr << browse(HTML_SKELETON(dat), "window=c_mode")
 
 	if (href_list["delay"])
 		if ((src.rank in list( "Administrator", "Primary Administrator", "Super Administrator", "Host" )))
@@ -451,7 +451,7 @@
 		for(var/mob/M in world)
 			if (M.client)
 				dat += text("[]<BR>", M.client.ckey)
-		usr << browse(dat, "window=keys")
+		usr << browse(HTML_SKELETON(dat), "window=keys")
 
 	if (href_list["monkeyone"])
 		if ((src.rank in list( "Administrator", "Primary Administrator", "Super Administrator", "Host"  )))
@@ -479,7 +479,7 @@
 					dat += "Not zombie. <br>"
 					dat += text("<A HREF='?src=\ref[];zombie_infect=\ref[]'>Infect</A><br>", src, M)
 					dat += text("<A HREF='?src=\ref[];zombie_zombie=\ref[]'>Zombify</A>", src, M)
-				usr << browse(dat, "window=zombie;size=300x200")
+				usr << browse(HTML_SKELETON(dat), "window=zombie;size=300x200")
 
 	if (href_list["zombie_zombie"])
 		if ((src.rank in list( "Administrator", "Primary Administrator", "Super Administrator", "Host"  )))
@@ -496,7 +496,7 @@
 						dat += "Not zombie. <br>"
 						dat += text("<A HREF='?src=\ref[];zombie_infect=\ref[]'>Infect</A><br>", src, M)
 						dat += text("<A HREF='?src=\ref[];zombie_zombie=\ref[]'>Zombify</A>", src, M)
-					usr << browse(dat, "window=zombie;size=300x200")
+					usr << browse(HTML_SKELETON(dat), "window=zombie;size=300x200")
 
 	if (href_list["zombie_unzombie"])
 		if ((src.rank in list( "Administrator", "Primary Administrator", "Super Administrator", "Host"  )))
@@ -513,7 +513,7 @@
 						dat += "Not zombie. <br>"
 						dat += text("<A HREF='?src=\ref[];zombie_infect=\ref[]'>Infect</A><br>", src, M)
 						dat += text("<A HREF='?src=\ref[];zombie_zombie=\ref[]'>Zombify</A>", src, M)
-					usr << browse(dat, "window=zombie;size=300x200")
+					usr << browse(HTML_SKELETON(dat), "window=zombie;size=300x200")
 	if (href_list["zombie_infect"])
 		if ((src.rank in list( "Administrator", "Primary Administrator", "Super Administrator", "Host"  )))
 			var/mob/M = locate(href_list["zombie_infect"])
@@ -750,7 +750,7 @@
 				//foo += text("<A HREF='?src=\ref[];forcespeech=\ref[]'>Say</A> \]", src, M)
 			dat += text("N: [] R: [] (K: []) (IP: []) []<BR>", M.name, M.rname, (M.client ? M.client : "No client"), M.lastKnownIP, foo)
 
-		usr << browse(dat, "window=players;size=900x480")
+		usr << browse(HTML_SKELETON(dat), "window=players;size=900x480")
 
 	if (href_list["tratmenu"])
 		var/dat="<table><th><B>Name</th><th>Real Name</th><th>Key</th><th>IP:</th></B>"
@@ -776,7 +776,7 @@
 
 			dat += text("<tr><td>N: []</td><td> R: []</td><td> (K: [])</td><td> (IP: [])</td><td> []</td></tr>", M.name, M.rname, (M.client ? M.client : "No client"), M.lastKnownIP, foo)
 		dat += "</table>"
-		usr <<browse(dat, "window=traitors;size=640x480")
+		usr <<browse(HTML_SKELETON(dat), "window=traitors;size=640x480")
 
 	if (href_list["create_object"])
 		if(config.crackdown)
@@ -826,7 +826,7 @@
 <A href='?src=\ref[src];secrets2=check_zombie'>Show the Humans/Zombies left in zombie mode</A><BR>
 <A href='?src=\ref[src];secrets2=check_logs'>Normal Logs</A><BR>
 <A href='?src=\ref[src];secrets2=allowbigbombs'>Allow Big Bombs = [allowbigbombs] (1= True)</A><BR>"}
-			usr << browse(dat, "window=secretsadmin&size=350x400")
+			usr << browse(HTML_SKELETON(dat), "window=secretsadmin&size=350x400")
 
 	if (href_list["secretsfun"])
 		if(config.crackdown)
@@ -852,7 +852,7 @@
 <A href='?src=\ref[src];secrets2=disaster'>Station Disaster (You'd better have some good RPers)</A><BR>"}
 
 
-			usr << browse(dat, "window=secretsfun&size=350x500")
+			usr << browse(HTML_SKELETON(dat), "window=secretsfun&size=350x500")
 
 	if (href_list["secrets2"])
 		if ((src.rank in list( "Administrator", "Primary Administrator", "Super Administrator", "Host"  )))
@@ -891,12 +891,12 @@
 					var/dat = "<B>Don't be insane about this list</B> Get the facts. They also could have disarmed one.<HR>"
 					for(var/l in bombers)
 						dat += text("[] 'made' a bomb.<BR>", l)
-					usr << browse(dat, "window=bombers")
+					usr << browse(HTML_SKELETON(dat), "window=bombers")
 				if("list_signalers")
 					var/dat = "<B>Showing last [length(lastsignalers)] signalers.</B><HR>"
 					for(var/sig in lastsignalers)
 						dat += "[sig]<BR>"
-					usr << browse(dat, "window=lastsignalers;size=800x500")
+					usr << browse(HTML_SKELETON(dat), "window=lastsignalers;size=800x500")
 				if("toxic")
 					for(var/obj/machinery/atmoalter/siphs/fullairsiphon/O in world)
 						O.t_status = 3
@@ -1342,11 +1342,11 @@
 			dat += "<A href='?src=\ref[src];p_send=1'>Send Private Message</A><br>"
 			dat += "<A HREF='?src=\ref[src];centcom_report=\ref[src]'>Send a CentCom Report</A><br>"
 			dat += "</td></tr></table>"
-			usr << browse(dat, "window=admin&size=600x600")
+			usr << browse(HTML_SKELETON(dat), "window=admin&size=600x600")
 
 		else
 			dat = text("<center><B>Admin Control Center</B></center><hr>\n<A href='?src=\ref[];access=1'>Access Admin Commands</A><br>\n<A href='?src=\ref[];contact=1'>Contact Admins</A><br>\n<A href='?src=\ref[];message=1'>Access Messageboard</A><br>\n<br>\n<A href='?src=\ref[];l_keys=1'>List Keys</A><br>\n<A href='?src=\ref[];l_players=1'>List Players/Keys</A><br>\n<A href='?src=\ref[];g_send=1'>Send Global Message</A><br>\n<A href='?src=\ref[];p_send=1'>Send Private Message</A><br>", src, src, src, src, src, src, src)
-			usr << browse(dat, "window=admin")
+			usr << browse(HTML_SKELETON(dat), "window=admin")
 	return
 
 

@@ -34,7 +34,7 @@
 /obj/item/weapon/infra_sensor/attack_self(mob/user as mob)
 	user.machine = src
 	var/dat = text("<TT><B>Infrared Sensor</B><BR>\n<B>Passive Emitter</B>: []<BR>\n<B>Active Emitter</B>: <A href='?src=\ref[];active=0'>Burst Fire</A>\n</TT>", (src.passive ? text("<A href='?src=\ref[];passive=0'>On</A>", src) : text("<A href='?src=\ref[];passive=1'>Off</A>", src)), src)
-	user << browse(dat, "window=infra_sensor")
+	user << browse(HTML_SKELETON(dat), "window=infra_sensor")
 	return
 
 /obj/item/weapon/infra_sensor/Topic(href, href_list)
@@ -149,7 +149,7 @@
 /obj/item/weapon/infra/attack_self(mob/user as mob)
 	user.machine = src
 	var/dat = text("<TT><B>Infrared Laser</B>\n<B>Status</B>: []<BR>\n<B>Visibility</B>: []<BR>\n</TT>", (src.state ? text("<A href='?src=\ref[];state=0'>On</A>", src) : text("<A href='?src=\ref[];state=1'>Off</A>", src)), (src.visible ? text("<A href='?src=\ref[];visible=0'>Visible</A>", src) : text("<A href='?src=\ref[];visible=1'>Invisible</A>", src)))
-	user << browse(dat, "window=infra")
+	user << browse(HTML_SKELETON(dat), "window=infra")
 	return
 
 /obj/item/weapon/infra/Topic(href, href_list)

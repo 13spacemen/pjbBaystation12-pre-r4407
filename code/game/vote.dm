@@ -159,15 +159,15 @@
 	usr.client.showvote = 1
 
 
-	var/text = "<HTML><HEAD><TITLE>Voting</TITLE></HEAD><BODY scroll=no>"
+	var/text = ""
 
-	var/footer = "<HR><A href='?src=\ref[vote];voter=\ref[src];vclose=1'>Close</A></BODY></HTML>"
+	var/footer = "<HR><A href='?src=\ref[vote];voter=\ref[src];vclose=1'>Close</A>"
 
 
 	if(config.vote_no_dead && usr.stat == 2)
 		text += "Voting while dead has been disallowed."
 		text += footer
-		usr << browse(text, "window=vote")
+		usr << browse(HTML_SKELETON_TITLE("Voting", text), "window=vote")
 		usr.client.showvote = 0
 		usr.client.vote = "none"
 		return
@@ -204,7 +204,7 @@
 
 			text += footer
 
-			usr << browse(text, "window=vote")
+			usr << browse(HTML_SKELETON_TITLE("Voting", text), "window=vote")
 
 		else	// voting to restart
 
@@ -228,7 +228,7 @@
 
 			text += footer
 
-			usr << browse(text, "window=vote")
+			usr << browse(HTML_SKELETON_TITLE("Voting", text), "window=vote")
 
 
 	else		//no vote in progress
@@ -238,9 +238,9 @@
 			return
 
 		if(!config.allow_vote_restart && !config.allow_vote_mode)
-			text += "<P>Player voting is disabled.</BODY></HTML>"
+			text += "<P>Player voting is disabled."
 
-			usr << browse(text, "window=vote")
+			usr << browse(HTML_SKELETON_TITLE("Voting", text), "window=vote")
 			usr.client.showvote = 0
 			return
 
@@ -251,7 +251,7 @@
 			text+="<BR><P>Next vote can begin in [vote.nextwait()]."
 			text+=footer
 
-			usr << browse(text, "window=vote")
+			usr << browse(HTML_SKELETON_TITLE("Voting", text), "window=vote")
 
 		else			// voting can begin
 			if(config.allow_vote_restart)
@@ -263,7 +263,7 @@
 					text += "<A href='?src=\ref[vote];voter=\ref[src];vmode=3'>Begin change mode vote.</A><BR>"
 
 			text += footer
-			usr << browse(text, "window=vote")
+			usr << browse(HTML_SKELETON_TITLE("Voting", text), "window=vote")
 
 	spawn(20)
 		if(usr.client && usr.client.showvote)

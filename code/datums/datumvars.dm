@@ -5,11 +5,11 @@
 	set category = "Debug"
 	set src in range(10000)
 
-	var/dat = "<HEAD><TITLE>Variables for "
-
+	var/dat = ""
+	var/var_title_data = ""
 	if(istype(D, /atom))						// if the datum is an atom
 		var/atom/A = D							// do special handling
-		dat += "[A.name] : [A.type] \ref[A]</TITLE></HEAD><BODY>"
+		var_title_data += "[A.name] : [A.type] \ref[A]"
 
 		#ifdef VARSICON
 		if(A.icon)								// if the atom has an icon, display it
@@ -17,14 +17,13 @@
 		#endif
 
 	else										// not an atom
-		dat += "[D] : [D.type] \ref[D]</TITLE><HEAD><BODY>"
+		var_title_data += "[D] : [D.type] \ref[D]"
 
 
 	for(var/V in D.vars)						// for each variable in the datum
 		dat += variable(usr, V, D.vars[V])	 	//get the text for that variable
 
-	dat += "</BODY>"
-	usr << browse(dat, "window=\ref[D]")		// display the browser pop-up
+	usr << browse(HTML_SKELETON_TITLE("Variables for [var_title_data])", dat), "window=\ref[D]")		// display the browser pop-up
 
 
 // return a HTML formatted string displaying a variable

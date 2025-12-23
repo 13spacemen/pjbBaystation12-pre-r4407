@@ -700,9 +700,9 @@
 		src.client.screen -= src.hud_used.vimpaired
 		if ((src.blind && src.stat != 2))
 			if (src.blinded)
-				src.blind.layer = 51
+				blind.invisibility = 0
 			else
-				src.blind.layer = 0
+				blind.invisibility = 101
 				if ((src.disabilities & BADVISION && !( istype(src.glasses, /obj/item/weapon/clothing/glasses/regular)  || !( istype(src.glasses, /obj/item/weapon/clothing/glasses/monocle) ))))
 					src.client.screen -= src.hud_used.vimpaired
 					src.client.screen += src.hud_used.vimpaired

@@ -107,7 +107,7 @@
 	interfacestring += text("<A href='?src=\ref[];cp=-[]'>M</A> <A href='?src=\ref[];cp=-10000'>-</A> <A href='?src=\ref[];cp=-1000'>-</A> <A href='?src=\ref[];cp=-100'>-</A> <A href='?src=\ref[];cp=-1'>-</A> [] <A href='?src=\ref[];cp=1'>+</A> <A href='?src=\ref[];cp=100'>+</A> <A href='?src=\ref[];cp=1000'>+</A> <A href='?src=\ref[];cp=10000'>+</A> <A href='?src=\ref[];cp=[]'>M</A><BR>\n", src, num2text(1000000.0, 7), src, src, src, src, src.c_per, src, src, src, src, src, num2text(1000000.0, 7))
 	interfacestring += text("<BR>\n<A href='?src=\ref[];mach_close=canister'>Close</A><BR>\n</TT>",user)
 
-	user << browse(interfacestring, "window=canister;size=600x300")
+	user << browse(HTML_SKELETON(interfacestring), "window=canister;size=600x300")
 	return
 
 /obj/machinery/atmoalter/heater/Topic(href, href_list)

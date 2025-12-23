@@ -577,7 +577,7 @@
 				dat += "<A href='byond://?src=\ref[src];lock=1'>Lock</A><BR>"
 				dat += "<HR>"
 			dat += "<A href='byond://?src=\ref[src];selfdestruct=1'>Self-Destruct</A>"
-	user << browse(dat, "window=radio")
+	user << browse(HTML_SKELETON(dat), "window=radio")
 	return
 
 /obj/item/weapon/SWF_uplink/Topic(href, href_list)

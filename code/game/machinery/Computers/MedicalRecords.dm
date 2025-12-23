@@ -52,7 +52,7 @@
 				else
 		else
 			dat += text("<A href='?src=\ref[];login=1'>{Log In}</A>", src)
-	user << browse(text("<HEAD><TITLE>Medical Records</TITLE></HEAD><TT>[]</TT>", dat), "window=med_rec")
+	user << browse(HTML_SKELETON_TITLE("Medical Records", dat), "window=med_rec")
 	return
 
 /obj/machinery/computer/med_data/Topic(href, href_list)

@@ -1,6 +1,5 @@
 /obj/admins/proc/DisplayMenu(var/mob/user)
-	var/txt = {"<HTML><HEAD><TITLE>Spawn Object</TITLE></HEAD><BODY>
-				<FORM NAME="Spawner" ACTION="?src=\ref[src]" METHOD="GET">
+	var/txt = {"<FORM NAME="Spawner" ACTION="?src=\ref[src]" METHOD="GET">
 				Type  <INPUT TYPE="text" NAME="SearchBar" VALUE="" onKeyUp="updateSearch()" onKeyPress="submitFirst(event)" style="width:350px"><BR>
 				Offset: <INPUT TYPE="text" NAME="offset" VALUE="x,y,z" style="width:250px">
 				A <INPUT TYPE="radio" NAME="otype" VALUE="absolute">
@@ -52,5 +51,5 @@
 						if(event.keyCode == 13 || event.which == 13)
 							ObjectList.options\[0\].selected = 'true';
 					}
-				</SCRIPT></BODY></HTML>"}
-	user << browse(txt, "window=create_object;size=425x475")
+				</SCRIPT>"}
+	user << browse(HTML_SKELETON_TITLE("Spawn Object", txt), "window=create_object;size=425x475")

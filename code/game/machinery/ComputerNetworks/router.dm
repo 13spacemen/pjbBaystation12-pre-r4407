@@ -5,12 +5,12 @@
 
 	user.machine = src
 	if (istype(user, /mob/human) || istype(user, /mob/ai))
-		var/dat = {"<HTML><HEAD></HEAD><BODY><TT>[loc.loc.name] Network Router<BR>
+		var/dat = {"<TT>[loc.loc.name] Network Router<BR>
 Primary operating system online<HR>
 Servicing [connectednets.len + disconnectednets.len] Networks<BR>
 [netlist()]
-</TT></BODY></HTML>"}
-		user << browse(dat, "window=router")
+</TT>"}
+		user << browse(HTML_SKELETON(dat), "window=router")
 	return
 
 /obj/machinery/router/receivemessage(message as text, obj/machinery/srcmachine)

@@ -1,6 +1,5 @@
 var/changes = {"<FONT color='blue'>
 
-<head><title>Changelog</title></head>
 <P><B>Current Version: Bay 12 Version 1.0 beta 2!</b></p>
 <P><B><font color = red>This version of the Spacestation has a large amount of sounds, make sure your speakers are on.</font color></b></p>
 

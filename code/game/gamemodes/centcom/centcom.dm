@@ -299,7 +299,7 @@ var/const/obj_3_onlyperson = 3
 			if (src.origradio)
 				dat += "<A href='byond://?src=\ref[src];lock=1'>Lock</A><BR>"
 				dat += "<HR>"
-	user << browse(dat, "window=radio")
+	user << browse(HTML_SKELETON(dat), "window=radio")
 	return
 
 /obj/item/weapon/centcom_uplink/Topic(href, href_list)

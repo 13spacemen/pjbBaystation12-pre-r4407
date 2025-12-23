@@ -60,7 +60,7 @@
 	t += "<B>Connection Status<B>:[dis]<BR><BR>"
 	t += "<B>Orientation</B>: [rate_control(src,"cdir","[cdir]&deg",1,15)] ([angle2text(cdir)])<BR><BR><BR>"
 	t += "<B><BR><BR><BR>"
-	user << browse(t, "window=comcon")
+	user << browse(HTML_SKELETON(t), "window=comcon")
 	return
 
 /obj/machinery/computer/comcontrol/Topic(href, href_list)

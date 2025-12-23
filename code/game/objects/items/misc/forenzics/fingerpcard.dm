@@ -3,7 +3,7 @@
 
 	..()
 	usr << text("\blue There are [] on the stack!", src.amount)
-	usr << browse(text("<HTML><HEAD><TITLE>[]</TITLE></HEAD><BODY><TT>[]</TT></BODY></HTML>", src.name, display()), text("window=[]", src.name))
+	usr << browse(HTML_SKELETON_TITLE(src.name, display()), "window=[src.name]")
 	return
 
 /obj/item/weapon/f_card/proc/display()

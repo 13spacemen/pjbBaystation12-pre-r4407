@@ -41,15 +41,14 @@
 	if(..())
 		return
 	user.machine = src
-	var/dat = "<head><title>[name]</title></head><body>"
+	var/dat = ""
 	if (state)
 		dat += "Conveyor Belts are ON (<A HREF='?src=\ref[src];power=1'>Turn Off</a>)<br>"
 	else
 		dat += "Conveyor Belts are OFF (<A HREF='?src=\ref[src];power=1'>Turn On</a>)<br>"
 	dat += "<A HREF='?src=\ref[src];horn=1'>Sound Horn</a>"
 
-	dat += "</body></html>"
-	user << browse(dat, "window=controlbox;size=300x75")
+	user << browse(HTML_SKELETON_TITLE(name, dat), "window=controlbox;size=300x75")
 
 /obj/machinery/conveyor_control/Topic(href, href_list)
 	if(..())

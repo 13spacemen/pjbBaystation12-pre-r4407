@@ -224,5 +224,5 @@
 			//dat += text("<BR><BR><A href='?src=\ref[];mach_close=scannernew'>Close</A>", user)
 		else
 			dat = "<font color='red'> Error: No DNA Modifier connected. </FONT>"
-	user << browse(dat, "window=scannernew;size=550x625")
+	user << browse(HTML_SKELETON(dat), "window=scannernew;size=550x625")
 	return

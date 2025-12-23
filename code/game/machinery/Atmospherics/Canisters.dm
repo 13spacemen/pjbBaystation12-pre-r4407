@@ -5,7 +5,7 @@
 	src.overlays = 0
 
 	if (src.destroyed)
-		src.icon_state = text("[]-1", src.color)
+		src.icon_state = text("[]-1", src.canister_color)
 
 	else
 		icon_state = "[color]"
@@ -30,7 +30,7 @@
 	src.overlays = 0
 
 	if (src.destroyed)
-		src.icon_state = "[src.color]-1"
+		src.icon_state = "[src.canister_color]-1"
 
 	else
 		icon_state = "[color]"
@@ -187,7 +187,7 @@ Pipe Valve Status: [ct]<BR>
 <A href='?src=\ref[user];mach_close=canister'>Close</A><BR>
 </TT>"}
 
-	user << browse(dat, "window=canister;size=600x300")
+	user << browse(HTML_SKELETON(dat), "window=canister;size=600x300")
 	return
 
 /obj/machinery/atmoalter/canister/Topic(href, href_list)

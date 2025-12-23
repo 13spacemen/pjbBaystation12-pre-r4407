@@ -10,7 +10,7 @@
 /mob/human/proc/ShowChoices()
 
 	var/list/destructive = assistant_occupations.Copy()
-	var/dat = "<html><body>"
+	var/dat = ""
 	if(src.client.player.choosename)
 		dat += "<b>Name:</b> <a href=\"byond://?src=\ref[src];rname=input\"><b>[src.rname]</b></a> (<A href=\"byond://?src=\ref[src];rname=random\">&reg;</A>)<br>"
 	else
@@ -88,15 +88,14 @@
 		dat += "<a href='byond://?src=\ref[src];save=1'>Save Setup</a><br>"
 
 	dat += "<a href='byond://?src=\ref[src];reset_all=1'>Reset Setup</a><br>"
-	dat += "</body></html>"
 
-	src << browse(dat, "window=mob_occupations;size=300x640")
+	src << browse(HTML_SKELETON(dat), "window=mob_occupations;size=300x640")
 
 /mob/human/proc/SetChoices(occ)
 
 	if (occ == null)
 		occ = 1
-	var/HTML = "<body>"
+	var/HTML = ""
 	HTML += "<tt><center>"
 	switch(occ)
 		if(1.0)
@@ -115,7 +114,7 @@
 	HTML += text("<a href=\"byond://?src=\ref[];occ=[];job=No Preference\">\[No Preference\]</a><br>", src, occ)
 	HTML += text("<a href=\"byond://?src=\ref[];occ=[];cancel\">\[Cancel\]</a>", src, occ)
 	HTML += "</center></tt>"
-	usr << browse(HTML, "window=mob_occupation;size=320x500")
+	usr << browse(HTML_SKELETON(HTML), "window=mob_occupation;size=320x500")
 	return
 
 /mob/human/proc/SetJob(occ, job)

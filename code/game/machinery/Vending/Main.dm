@@ -37,7 +37,7 @@
 
 	dat += "</TT>"
 
-	user << browse(dat, "window=vender;size=325x500")
+	user << browse(HTML_SKELETON(dat), "window=vender;size=325x500")
 	usr.machine = src
 
 obj/machinery/vendingmachine/Topic(href,href_list[],hsrc)

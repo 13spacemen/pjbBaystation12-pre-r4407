@@ -2,7 +2,7 @@
 	set category = "AI Commands"
 	set name = "Show Alerts"
 
-	var/dat = "<HEAD><TITLE>Current Station Alerts</TITLE><META HTTP-EQUIV='Refresh' CONTENT='10'></HEAD><BODY>\n"
+	var/dat = "\n"
 	dat += "<A HREF='?src=\ref[src];mach_close=aialerts'>Close</A><BR><BR>"
 	for (var/cat in src.alarms)
 		dat += text("<B>[]</B><BR>\n", cat)
@@ -32,7 +32,7 @@
 		dat += "<BR>\n"
 
 	src.viewalerts = 1
-	src << browse(dat, "window=aialerts&can_close=0")
+	src << browse(HTML_SKELETON_TITLE("Current Station Alerts", dat), "window=aialerts&can_close=0")
 
 /mob/ai/proc/ai_cancel_call()
 	set category = "AI Commands"

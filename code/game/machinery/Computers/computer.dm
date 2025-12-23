@@ -273,7 +273,7 @@
 		return
 
 	user.machine = src
-	var/dat = "<head><title>Communications Console</title></head><body>"
+	var/dat = ""
 	if (ticker.timing == 1)
 		dat += "<B>Emergency shuttle</B>\n<BR>\nETA: [(!ticker.timeleft) ? "10:00" : "[ticker.timeleft / 600 % 60]:[ticker.timeleft / 100 % 6][ticker.timeleft / 10 % 10]"]<BR>"
 
@@ -281,7 +281,7 @@
 		var/dat2 = src.interact_ai(user) // give the AI a different interact proc to limit its access
 		if(dat2)
 			dat +=  dat2
-			user << browse(dat, "window=communications;size=400x500")
+			user << browse(HTML_SKELETON_TITLE("Communications Console", dat), "window=communications;size=400x500")
 		return
 	switch(src.state)
 		if(STATE_DEFAULT)
@@ -325,10 +325,10 @@
 	if(traitorused == 1)
 		dat = "This machine is out of action"
 	if(!longradio)
-		dat = "<head><title>Communications Console</title></head><body>"
+		dat = ""
 		dat += "<br>Warning Communication Dish either out of order or is not alligned properly."
 		dat += "<br><A HREF='?src=\ref[user];mach_close=communications'>Close</A> \]"
-	user << browse(dat, "window=communications;size=400x500")
+	user << browse(HTML_SKELETON_TITLE("Communications Console", dat), "window=communications;size=400x500")
 
 /obj/machinery/computer/communications/proc/interact_ai(var/mob/ai/user as mob)
 	var/dat = ""
@@ -573,7 +573,7 @@
 		else
 			body = "<a href='?src=\ref[src];auth=1'>{Log in}</a>"
 		dat = "<tt>[header][body]<hr><a href='?src=\ref[src];mode=1'>Access Crew Manifest</a><br></tt>"
-	user << browse(dat, "window=id_com;size=700x375")
+	user << browse(HTML_SKELETON(dat), "window=id_com;size=700x375")
 	return
 
 /obj/machinery/computer/card/Topic(href, href_list)
@@ -719,7 +719,7 @@
 	if(..())
 		return
 
-	var/dat = "<HTML><BODY><TT><B>Mass Driver Controls</B>"
+	var/dat = "<TT><B>Mass Driver Controls</B>"
 	user.machine = src
 	var/d2
 	if (src.timing)
@@ -743,8 +743,8 @@
 	else
 		dat += text("<BR>\n<A href = '?src=\ref[];door=1'>Toggle Outer Door</A><BR>", src)
 	//*****
-	dat += text("<BR><BR><A href='?src=\ref[];mach_close=computer'>Close</A></TT></BODY></HTML>", user)
-	user << browse(dat, "window=computer;size=400x500")
+	dat += text("<BR><BR><A href='?src=\ref[];mach_close=computer'>Close</A></TT>", user)
+	user << browse(HTML_SKELETON(dat), "window=computer;size=400x500")
 	return
 
 /obj/machinery/computer/pod/process()

@@ -3,7 +3,7 @@
 	src.stat = DEAD
 	src.canmove = 0
 	if (src.blind)
-		src.blind.layer = 0
+		blind.invisibility = 101
 	src.sight |= SEE_TURFS
 	src.sight |= SEE_MOBS
 	src.sight |= SEE_INFRA

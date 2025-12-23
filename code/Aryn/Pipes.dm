@@ -1209,7 +1209,7 @@ obj/substance/gas/proc/flow_to_canister(obj/machinery/atmoalter/A,SCM)
 		dat += "<BR>Gas Levels: <BR>\nPressure: 0%<BR>\nNitrogen: 0%<BR>\nOxygen: 0%<BR>\nPlasma: 0%<BR>\nCO2: 0%<BR>\nN2O: 0%<BR>\n"
 	dat += "<BR>\n<A href='?src=\ref[src];close=1'>Close</A><BR>\n"
 
-	user << browse(dat, "window=pipefilter;size=300x365")
+	user << browse(HTML_SKELETON(dat), "window=pipefilter;size=300x365")
 
 /obj/a_pipe/pipefilter/Topic(href, href_list)
 	..()

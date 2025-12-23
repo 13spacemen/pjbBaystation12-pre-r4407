@@ -7,7 +7,7 @@
 		dat = "<B>Nuclear Disk Pinpointer</B><HR>"
 		dat += "<A href='byond://?src=\ref[src];refresh=1'>Refresh</A>"
 
-	user << browse(dat, "window=radio")
+	user << browse(HTML_SKELETON(dat), "window=radio")
 
 /obj/item/weapon/pinpointer/Topic(href, href_list)
 	..()

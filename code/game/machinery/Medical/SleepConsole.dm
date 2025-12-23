@@ -54,7 +54,7 @@
 		else
 			dat += "The sleeper is empty."
 		dat += text("<BR><BR><A href='?src=\ref[];mach_close=sleeper'>Close</A>", user)
-		user << browse(dat, "window=sleeper;size=400x500")
+		user << browse(HTML_SKELETON(dat), "window=sleeper;size=400x500")
 	return
 
 /obj/machinery/computer/sleep_console/Topic(href, href_list)

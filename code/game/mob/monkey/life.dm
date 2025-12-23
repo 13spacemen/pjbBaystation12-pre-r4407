@@ -532,9 +532,9 @@
 		src.client.screen -= src.hud_used.vimpaired
 		if ((src.blind && src.alive()))
 			if (src.blinded)
-				src.blind.layer = 51
+				blind.invisibility = 0
 			else
-				src.blind.layer = 0
+				blind.invisibility = 101
 				if (src.eye_blurry)
 					src.client.screen -= src.hud_used.blurry
 					src.client.screen += src.hud_used.blurry

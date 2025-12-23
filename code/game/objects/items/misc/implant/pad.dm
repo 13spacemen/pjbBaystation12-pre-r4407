@@ -61,7 +61,7 @@
 			dat += "The implant casing is empty."
 	else
 		dat += "Please insert an implant casing!"
-	user << browse(dat, "window=implantpad")
+	user << browse(HTML_SKELETON(dat), "window=implantpad")
 	return
 
 /obj/item/weapon/implantpad/Topic(href, href_list)

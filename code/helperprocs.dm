@@ -432,9 +432,6 @@
 		else return 1	// it's a real, air blocking door
 	return 0
 
-/proc/sign(x) //Should get bonus points for being the most compact code in the world!
-	return x?x/abs(x):0 //((x<0)?-1:((x>0)?1:0))
-
 /proc/getline(atom/M,atom/N)//Ultra-Fast Bresenham Line-Drawing Algorithm
 	var/px=M.x		//starting x
 	var/py=M.y

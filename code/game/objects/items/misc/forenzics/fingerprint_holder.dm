@@ -2,7 +2,7 @@
 	var/dat = "<B>Clipboard</B><BR>"
 	for(var/obj/item/weapon/f_card/P in src)
 		dat += text("<A href='?src=\ref[];read=\ref[]'>[]</A> <A href='?src=\ref[];remove=\ref[]'>Remove</A><BR>", src, P, P.name, src, P)
-	user << browse(dat, "window=fcardholder")
+	user << browse(HTML_SKELETON(dat), "window=fcardholder")
 	return
 
 /obj/item/weapon/fcardholder/Topic(href, href_list)
@@ -32,9 +32,9 @@
 			var/obj/item/weapon/f_card/P = locate(href_list["read"])
 			if ((P && P.loc == src))
 				if (!( istype(usr, /mob/human) ))
-					usr << browse(text("<HTML><HEAD><TITLE>[]</TITLE></HEAD><BODY><TT>[]</TT></BODY></HTML>", P.name, P.display()), text("window=[]", P.name))
+					usr << browse(HTML_SKELETON_TITLE(P.name, P.display()), "window=[P.name]")
 				else
-					usr << browse(text("<HTML><HEAD><TITLE>[]</TITLE></HEAD><BODY><TT>[]</TT></BODY></HTML>", P.name, P.display()), text("window=[]", P.name))
+					usr << browse(HTML_SKELETON_TITLE(P.name, P.display()), "window=[P.name]")
 			src.add_fingerprint(usr)
 		if (ismob(src.loc))
 			var/mob/M = src.loc

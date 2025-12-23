@@ -43,7 +43,7 @@
 
 	dat += "<a href='?src=\ref[user];mach_close=elevpanel'>Close</a>"
 
-	user << browse(dat, "window=elevpanel;size=250x500")
+	user << browse(HTML_SKELETON(dat), "window=elevpanel;size=250x500")
 
 /obj/machinery/elevator/panel/Topic(href, href_list)
 	if (..()) return
