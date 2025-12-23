@@ -840,7 +840,7 @@
 	var/h_filter = 0.0
 	var/s_fire = 0.0
 	var/see_face = 1.0
-	var/_color = null
+	var/color = null
 	var/brute_protect = 0
 	var/fire_protect = 0
 	var/chem_protect = 0
@@ -1303,132 +1303,132 @@ obj/item/weapon/clothing/suit/labcoat
 /obj/item/weapon/clothing/under/black
 	name = "Black Jumpsuit"
 	icon_state = "bl_suit"
-	_color = "black"
+	color = "black"
 /obj/item/weapon/clothing/under/chaplain_black
 	desc = "It has a religion rank stripe on it."
 	name = "Black Jumpsuit"
 	icon_state = "bl_suit"
-	_color = "chapblack"
+	color = "chapblack"
 /obj/item/weapon/clothing/under/sl_suit
 	desc = "A very amish looking suit"
 	name = "Amish Suit"
 	icon_state = "sl_suit"
-	_color = "sl_suit"
+	color = "sl_suit"
 /obj/item/weapon/clothing/under/blue
 	name = "Blue Jumpsuit"
 	icon_state = "b_suit"
-	_color = "blue"
+	color = "blue"
 
 /obj/item/weapon/clothing/under/bartender
 	name = "Suit"
 	icon_state = "ba_suit"
-	_color = "ba_suit"
+	color = "ba_suit"
 /obj/item/weapon/clothing/under/janitor
 	desc = "Official clothing of the station's poopscooper."
 	name = "Janitor's Jumpsuit"
 	icon_state = "janitor"
-	_color = "janitor"
+	color = "janitor"
 	chem_protect = 5
 /obj/item/weapon/clothing/under/green
 	name = "Green Jumpsuit"
 	icon_state = "g_suit"
-	_color = "green"
+	color = "green"
 /obj/item/weapon/clothing/under/hor_green
 	desc = "It has a Head of Research rank stripe on it."
 	name = "Green Jumpsuit"
 	icon_state = "g_suit"
-	_color = "horgreen"
+	color = "horgreen"
 /obj/item/weapon/clothing/under/hop_green
 	desc = "It has a Head of Personnel rank stripe on it."
 	name = "Green Jumpsuit"
 	icon_state = "g_suit"
-	_color = "hopgreen"
+	color = "hopgreen"
 /obj/item/weapon/clothing/under/hos_green
 	desc = "It has a Head of Security rank stripe on it."
 	name = "Green Jumpsuit"
 	icon_state = "g_suit"
-	_color = "hosgreen"
+	color = "hosgreen"
 /obj/item/weapon/clothing/under/hom_green
 	desc = "It has a Head of Maintenance rank stripe on it."
 	name = "Green Jumpsuit"
 	icon_state = "g_suit"
-	_color = "homgreen"
+	color = "homgreen"
 
 /obj/item/weapon/clothing/under/grey
 	name = "Grey Jumpsuit"
 	icon_state = "gy_suit"
-	_color = "grey"
+	color = "grey"
 
 /obj/item/weapon/clothing/under/orange
 	name = "Orange Jumpsuit"
 	icon_state = "o_suit"
-	_color = "orange"
+	color = "orange"
 
 /obj/item/weapon/clothing/under/pink
 	name = "Pink Jumpsuit (F)"
 	icon_state = "p_suit"
-	_color = "pink"
+	color = "pink"
 
 /obj/item/weapon/clothing/under/red
 	name = "Red Jumpsuit"
 	icon_state = "r_suit"
-	_color = "red"
+	color = "red"
 /obj/item/weapon/clothing/under/forensics_red
 	desc = "It has a Forensics rank stripe on it."
 	name = "Red Jumpsuit"
 	icon_state = "r_suit"
-	_color = "forensicsred"
+	color = "forensicsred"
 /obj/item/weapon/clothing/under/firefighter_red
 	desc = "It has a Fire Fighter rank stripe on it."
 	name = "Red Jumpsuit"
 	icon_state = "r_suit"
-	_color = "ffred"
+	color = "ffred"
 /obj/item/weapon/clothing/under/network
 	desc = "It has Network Technician rank stripes on it"
 	name = "Network Technician Suit"
 	icon_state = "network"
-	_color = "network"
+	color = "network"
 /obj/item/weapon/clothing/under/white
 	desc = "Made of a special fiber that gives special protection against biohazards."
 	name = "White Jumpsuit"
 	icon_state = "w_suit"
-	_color = "white"
+	color = "white"
 	fb_filter = 5.0
 	chem_protect = 5
 /obj/item/weapon/clothing/under/genetics_white
 	desc = "Made of a special fiber that gives special protection against biohazards. Has a genetics rank stripe on it."
 	name = "White Jumpsuit"
 	icon_state = "w_suit"
-	_color = "geneticswhite"
+	color = "geneticswhite"
 	fb_filter = 5.0
 	chem_protect = 5
 /obj/item/weapon/clothing/under/toxins_white
 	desc = "Made of a special fiber that gives special protection against biohazards. Has a toxins rank stripe on it."
 	name = "White Jumpsuit"
 	icon_state = "w_suit"
-	_color = "toxinswhite"
+	color = "toxinswhite"
 	fb_filter = 5.0
 	chem_protect = 5
 /obj/item/weapon/clothing/under/yellow
 	name = "Yellow Jumpsuit"
 	icon_state = "y_suit"
-	_color = "yellow"
+	color = "yellow"
 /obj/item/weapon/clothing/under/atmospherics_yellow
 	desc = "It has an Atmospherics rank stripe on it."
 	name = "Yellow Jumpsuit"
 	icon_state = "y_suit"
-	_color = "atmosyellow"
+	color = "atmosyellow"
 /obj/item/weapon/clothing/under/engineering_yellow
 	desc = "It has an Engineering rank stripe on it."
 	name = "Yellow Jumpsuit"
 	icon_state = "y_suit"
-	_color = "engineyellow"
+	color = "engineyellow"
 
 /obj/item/weapon/clothing/under/darkgreen
 	desc = "It has a Captains rank stripe on it."
 	name = "Dark Green Jumpsuit"
 	icon_state = "dg_suit"
-	_color = "darkgreen"
+	color = "darkgreen"
 
 #define MAXCOIL 30
 /obj/item/weapon/cable_coil
@@ -1680,11 +1680,11 @@ obj/item/weapon/clothing/suit/labcoat
 /obj/item/weapon/implant
 	name = "implant"
 	var/implanted = null
-	var/_color = "b"
+	var/color = "b"
 /obj/item/weapon/implant/freedom
 	name = "freedom"
 	var/uses = 1.0
-	_color = "r"
+	color = "r"
 	var/activation_emote = "chuckle"
 
 /obj/item/weapon/implant/tracking
@@ -2026,7 +2026,7 @@ obj/item/weapon/clothing/suit/labcoat
 /obj/item/weapon/paint
 	name = "Paint Can"
 	icon_state = "paint_neutral"
-	var/_color = "neutral"
+	var/color = "neutral"
 	s_istate = "paintcan"
 	w_class = 3.0
 /obj/item/weapon/paper
@@ -2386,7 +2386,7 @@ Total SMES charging rate should not exceed total power generation rate, or an ov
 	name = "Toxin First Aid"
 	icon_state = "firstaid-toxin"
 /obj/item/weapon/storage/flashbang_kit
-	desc = "<FONT _color=red><B>WARNING: Do not use without reading these preautions!</B></FONT>\n<B>These devices are extremely dangerous and can cause blindness or deafness if used incorrectly.</B>\nThe chemicals contained in these devices have been tuned for maximal effectiveness and due to\nextreme safety precuaiotn shave been incased in a tamper-proof pack. DO NOT ATTEMPT TO OPEN\nFLASH WARNING: Do not use continually. Excercise extreme care when detonating in closed spaces.\n\tMake attemtps not to detonate withing range of 2 meters of the intended target. It is imperative\n\tthat the targets visit a medical professional after usage. Damage to eyes increases extremely per\n\tuse and according to range. Glasses with flash resistant filters DO NOT always work on high powered\n\tflash devices such as this. <B>EXERCISE CAUTION REGARDLESS OF CIRCUMSTANCES</B>\nSOUND WARNING: Do not use continually. Visit a medical professional if hearing is lost.\n\tThere is a slight chance per use of complete deafness. Exercise caution and restraint.\nSTUN WARNING: If the intended or unintended target is too close to detonation the resulting sound\n\tand flash have been known to cause extreme sensory overload resulting in temporary\n\tincapacitation.\n<B>DO NOT USE CONTINUALLY</B>\nOperating Directions:\n\t1. Pull detonnation pin. <B>ONCE THE PIN IS PULLED THE GRENADE CAN NOT BE DISARMED!</B>\n\t2. Throw grenade. <B>NEVER HOLD A LIVE FLASHBANG</B>\n\t3. The grenade will detonste 10 seconds hafter being primed. <B>EXCERCISE CAUTION</B>\n\t-<B>Never prime another grenade until after the first is detonated</B>\nNote: Usage of this pyrotechnic device without authorization is an extreme offense and can\nresult in severe punishment upwards of <B>10 years in prison per use</B>.\n\nDefault 3 second wait till from prime to detonation. This can be switched with a screwdriver\nto 10 seconds.\n\nCopyright of Nanotrasen Industries- Military Armnaments Division\nThis device was created by Nanotrasen Labs a member of the Expert Advisor Corporation"
+	desc = "<FONT color=red><B>WARNING: Do not use without reading these preautions!</B></FONT>\n<B>These devices are extremely dangerous and can cause blindness or deafness if used incorrectly.</B>\nThe chemicals contained in these devices have been tuned for maximal effectiveness and due to\nextreme safety precuaiotn shave been incased in a tamper-proof pack. DO NOT ATTEMPT TO OPEN\nFLASH WARNING: Do not use continually. Excercise extreme care when detonating in closed spaces.\n\tMake attemtps not to detonate withing range of 2 meters of the intended target. It is imperative\n\tthat the targets visit a medical professional after usage. Damage to eyes increases extremely per\n\tuse and according to range. Glasses with flash resistant filters DO NOT always work on high powered\n\tflash devices such as this. <B>EXERCISE CAUTION REGARDLESS OF CIRCUMSTANCES</B>\nSOUND WARNING: Do not use continually. Visit a medical professional if hearing is lost.\n\tThere is a slight chance per use of complete deafness. Exercise caution and restraint.\nSTUN WARNING: If the intended or unintended target is too close to detonation the resulting sound\n\tand flash have been known to cause extreme sensory overload resulting in temporary\n\tincapacitation.\n<B>DO NOT USE CONTINUALLY</B>\nOperating Directions:\n\t1. Pull detonnation pin. <B>ONCE THE PIN IS PULLED THE GRENADE CAN NOT BE DISARMED!</B>\n\t2. Throw grenade. <B>NEVER HOLD A LIVE FLASHBANG</B>\n\t3. The grenade will detonste 10 seconds hafter being primed. <B>EXCERCISE CAUTION</B>\n\t-<B>Never prime another grenade until after the first is detonated</B>\nNote: Usage of this pyrotechnic device without authorization is an extreme offense and can\nresult in severe punishment upwards of <B>10 years in prison per use</B>.\n\nDefault 3 second wait till from prime to detonation. This can be switched with a screwdriver\nto 10 seconds.\n\nCopyright of Nanotrasen Industries- Military Armnaments Division\nThis device was created by Nanotrasen Labs a member of the Expert Advisor Corporation"
 	name = "Flashbangs (WARNING)"
 	icon_state = "flashbang_kit"
 	s_istate = "syringe_kit"
@@ -2876,7 +2876,7 @@ Total SMES charging rate should not exceed total power generation rate, or an ov
 	icon = 'canister.dmi'
 	density = 1
 	maximum = 1.3E8
-	var/_color = "blue"
+	var/color = "blue"
 	t_status = 3.0
 	t_per = 50.0
 	c_per = 50.0
@@ -2890,39 +2890,39 @@ Total SMES charging rate should not exceed total power generation rate, or an ov
 /obj/machinery/atmoalter/canister/anesthcanister
 	name = "Canister: \[N2O\]"
 	icon_state = "redws"
-	_color = "redws"
+	color = "redws"
 /obj/machinery/atmoalter/canister/n2canister
 	name = "Canister: \[N2\]"
 	icon_state = "red"
-	_color = "red"
+	color = "red"
 /obj/machinery/atmoalter/canister/oxygencanister
 	name = "Canister: \[O2\]"
 	icon_state = "blue"
 /obj/machinery/atmoalter/canister/poisoncanister
 	name = "Canister \[Plasma (Bio)\]"
 	icon_state = "orange"
-	_color = "orange"
+	color = "orange"
 	flags = FPRINT | PLASMAGUARD
 /obj/machinery/atmoalter/canister/co2canister
 	name = "Canister \[CO2\]"
 	icon_state = "black"
-	_color = "black"
+	color = "black"
 /obj/machinery/atmoalter/canister/aircanister
 	name = "Canister \[Air\]"
 	icon_state = "grey"
-	_color = "grey"
+	color = "grey"
 /obj/machinery/atmoalter/canister/vat // Just a huge immobile canister to make life aboard ss13 easyer.
 	maximum = 5040000000
 	var/confirmed = 0
 /obj/machinery/atmoalter/canister/vat/plasmavat
 	name = "Vat \[Plasma (bio)\]"
 	icon_state = "vatorange"
-	_color = "vatorange"
+	color = "vatorange"
 	flags = FPRINT | PLASMAGUARD
 /obj/machinery/atmoalter/canister/vat/oxygenvat
 	name = "Vat O2"
 	icon_state = "vatblue"
-	_color = "vatblue" // thats totally a existing _color right?
+	color = "vatblue" // thats totally a existing color right?
 
 
 
@@ -2930,7 +2930,7 @@ Total SMES charging rate should not exceed total power generation rate, or an ov
 /obj/machinery/atmoalter/canister/emptycanister
 	name = "Canister \[Custom\]"
 	icon_state = "violet"
-	_color = "violet"
+	color = "violet"
 	filled = 0
 
 /obj/machinery/atmoalter/heater

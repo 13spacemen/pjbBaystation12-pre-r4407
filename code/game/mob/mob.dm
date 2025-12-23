@@ -281,7 +281,7 @@
 /obj/proc/hide(h)
 	return
 
-/obj/item/weapon/grab/proc/toss()
+/obj/item/weapon/grab/proc/throw()
 	if(src.affecting)
 		var/grabee = src.affecting
 		spawn(0)
